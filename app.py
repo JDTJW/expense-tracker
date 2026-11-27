@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect
 import sqlite3
 
 
@@ -12,11 +12,19 @@ def home():
 def user():
     return "Jayden Tan"
 
-@app.route("/expenses")
+@app.route("/expenses", methods=["GET", "POST"]) # GET = "give me this page"; POST = "here is somee data, please handle it"
 def show_expenses():
     conn = sqlite3.connect("expense.db")
     cursor = conn.cursor()
     cursor.execute("CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, name TEXT, amount REAL, category TEXT)")
+    if request.method == "POST":
+        name = request.form["name"]
+        amount = float(request.form["amount"])
+        category = request.form["category"]
+        cursor.execute("INSERT INTO expenses (name, amount, category) VALUES (?, ?, ?)", (name, amount, category)) # (name, amount, category) in the SQL text are column names
+        conn.commit()
+        conn.close()
+        return redirect("/expenses")
     cursor.execute("SELECT * FROM expenses")
     rows = cursor.fetchall()
     conn.close()
