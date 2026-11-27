@@ -1,5 +1,6 @@
-from flask import Flask
+from flask import Flask, render_template
 import sqlite3
+
 
 app = Flask(__name__)
 
@@ -19,8 +20,10 @@ def show_expenses():
     cursor.execute("SELECT * FROM expenses")
     rows = cursor.fetchall()
     conn.close()
-    result = ""
-    for i in rows:
-        result += f"{i[1]}: {i[2]} ({i[3]})<br>"
-    return result
+    return render_template("expenses.html", rows=rows)
+
+@app.route("/test")
+def test_page():
+    return render_template("expenses.html")
+
 app.run(debug=True)
