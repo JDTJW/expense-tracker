@@ -37,4 +37,13 @@ def show_expenses():
 def test_page():
     return render_template("expenses.html")
 
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete_expense(id):
+    conn = sqlite3.connect("expense.db")
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM expenses WHERE id = ?", (id,))
+    conn.commit()
+    conn.close()
+    return redirect("/expenses")
+
 app.run(debug=True)

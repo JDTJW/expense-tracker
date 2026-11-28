@@ -1,6 +1,11 @@
 <h1>My Expenses</h1>
 {% for i in rows %}
-    <p>{{ i[1] }}: {{ i[2] }} ({{ i[3] }})</p>
+    <div>
+        {{ i[1] }}: {{ i[2] }} ({{ i[3] }})
+        <form method="POST" action="/delete/{{ i[0] }}" style="display:inline" >
+            <button type="submit">Delete</button>
+        </form>
+    </div>
 {% endfor %}
 <p>Total: {{ total }}</p>
 
