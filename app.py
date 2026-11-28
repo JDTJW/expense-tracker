@@ -28,7 +28,10 @@ def show_expenses():
     cursor.execute("SELECT * FROM expenses")
     rows = cursor.fetchall()
     conn.close()
-    return render_template("expenses.html", rows=rows)
+    total = 0
+    for i in rows:
+        total += i[2]
+    return render_template("expenses.html", rows=rows, total=total)
 
 @app.route("/test")
 def test_page():
