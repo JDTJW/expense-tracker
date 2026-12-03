@@ -56,3 +56,17 @@ This was my second project, built right after a task tracker that used plain lis
 - Filtering expenses by category
 - Monthly/date-based tracking
 - Editing or deleting an existing expense
+
+## Web version (Flask)
+
+A browser version of the Expense Tracker. It uses the same SQLITE database (`expense.db`).
+
+Features:
+- Add an expense with a form
+- See all expenses and the total
+- Edit or delete an expense
+
+How to run:
+1. `pip install flask`
+2. `python app.py`
+3. Open `http://127.0.0.1:5000/expenses`
