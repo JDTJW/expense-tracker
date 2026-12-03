@@ -61,5 +61,7 @@ def edit_expense(id):
     cursor.execute("SELECT * FROM expenses WHERE id = ?", (id,))
     row = cursor.fetchone()
     conn.close()
+    if row is None:
+        return redirect("/expenses")
     return render_template("edit.html", row=row)
 app.run(debug=True)

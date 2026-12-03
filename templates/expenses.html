@@ -11,8 +11,8 @@
 <p>Total: {{ total }}</p>
 
 <form method="POST">
-    <input type="text" name="name" placeholder="Name">
-    <input type="number" step="0.01" name="amount" placeholder="Amount">
-    <input type="text" name="category" placeholder="Category">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+    <input type="text" name="category" placeholder="Category" required>
     <button type="submit">Add</button>
 </form>
