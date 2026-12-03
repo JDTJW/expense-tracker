@@ -2,6 +2,7 @@
 {% for i in rows %}
     <div>
         {{ i[1] }}: {{ i[2] }} ({{ i[3] }})
+        <a href="/edit/{{ i[0] }}">Edit</a>
         <form method="POST" action="/delete/{{ i[0] }}" style="display:inline" >
             <button type="submit">Delete</button>
         </form>

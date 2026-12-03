@@ -46,4 +46,20 @@ def delete_expense(id):
     conn.close()
     return redirect("/expenses")
 
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit_expense(id):
+    conn = sqlite3.connect("expense.db")
+    cursor = conn.cursor()
+    if request.method == "POST":
+        name = request.form["name"]
+        amount = float(request.form["amount"])
+        category = request.form["category"]
+        cursor.execute("UPDATE expenses SET name = ?, amount = ?, category = ? WHERE id = ?", (name, amount, category, id))
+        conn.commit()
+        conn.close()
+        return redirect("/expenses")
+    cursor.execute("SELECT * FROM expenses WHERE id = ?", (id,))
+    row = cursor.fetchone()
+    conn.close()
+    return render_template("edit.html", row=row)
 app.run(debug=True)
